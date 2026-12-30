@@ -1,6 +1,6 @@
 # Arène Live — Dernier Debout
 
-**Arène Live — version 1.** Jeu TikTok LIVE : un spectateur écrit JOIN, son gladiateur en blocs entre dans l'arène et combat tout seul. Le dernier debout est couronné, puis la revanche démarre toute seule.
+**Arène Live — version 2.0.** Jeu TikTok LIVE : un spectateur écrit JOIN, son gladiateur en blocs entre dans l'arène et combat tout seul. Le dernier debout est couronné, puis la revanche démarre toute seule.
 
 ## 1. Mettre en ligne (GitHub Pages)
 
@@ -129,3 +129,8 @@ Pour une phrase de détresse, le commentateur donne un message bienveillant avec
 5. Fluidité et chaleur sur iPhone et Redmi Pad 2 pendant un long live. Si ça chauffe : Réglages > Jeu > Qualité basse.
 
 En cas de problème : Réglages > Données > « Copier le journal ». Il contient les derniers cadeaux reçus, sans ta clé.
+
+
+## Version 2.0 — refonte visuelle
+
+Cette version conserve le moteur de jeu et les connexions existantes, avec une interface retravaillée dans un thème obsidienne, rouge et or. Teste d’abord en mode démo, puis vérifie la connexion Euler Stream sur un vrai LIVE avant de remplacer la version publique.
