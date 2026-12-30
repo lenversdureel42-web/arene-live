@@ -67,6 +67,40 @@ html,body{background:#090b10;color:#f5f0e5}
 #voilePause{background:rgba(10,12,17,.97);border-color:#e7bd63;box-shadow:0 10px 40px #000a}
 @media (max-width:520px){#barre button{font-size:calc(var(--u)*11.5)}#cotes{gap:calc(var(--u)*28)}.pan{width:calc(var(--u)*139)}#couverture h1{font-size:calc(var(--u)*53)}}
 
+
+/* ===== ARÈNE LIVE 2.0 — COLOSSEUM / OBSIDIENNE / OR ===== */
+:root{--gold:#e5ad4b;--gold-hi:#ffe2a0;--blood:#8d202c;--obsidian:#100e15}
+body{background:#09080d;color:#f8f1e7}
+#barre button{background:linear-gradient(180deg,#302832 0%,#15131a 72%);border:1px solid #6c5137;border-bottom:3px solid #08070b;box-shadow:inset 0 1px 0 rgba(255,230,174,.22),0 3px 8px #0008;color:#f7e9d2}
+#barre button.actif{background:linear-gradient(180deg,#f3cb73,#a96b24);color:#241508;border-color:#ffe0a0}
+#barre button.coupe{background:linear-gradient(180deg,#a8323c,#51141e);border-color:#d15a55;color:#fff}
+.pill,.ver{background:linear-gradient(180deg,rgba(35,28,37,.97),rgba(12,11,16,.97));border:1px solid #80613d;box-shadow:inset 0 1px 0 #ffffff18,0 3px 8px #0008;color:#f6ead7}
+#join{background:linear-gradient(180deg,#ffe4a0 0%,#d89b37 48%,#8d5420 100%);color:#1b1110;border:2px solid #ffe4a0;border-bottom:5px solid #704019;box-shadow:0 0 0 2px #4c2b19,0 5px 16px #0009,inset 0 2px 0 #fff8}
+#join b{letter-spacing:.015em;text-shadow:0 1px 0 #fff2}
+.cpt{background:linear-gradient(145deg,#8d202c,#3d141d);border:1px solid #d16b56;box-shadow:inset 0 1px 0 #ffffff22,0 3px 9px #0008}
+.cpt.m{background:linear-gradient(145deg,#8d612a,#352315);border-color:#c89a50}
+.cpt.lik{background:linear-gradient(145deg,#30394b,#111722);border-color:#78879c}
+.jauge{background:#0b0b10;border:1px solid #8e6a39;height:6px}
+#jaugeIn{background:linear-gradient(90deg,#a52b32,#ffd36a);box-shadow:0 0 8px #e6a63f}
+.pan{background:linear-gradient(145deg,rgba(31,25,32,.97),rgba(10,10,15,.97));border:1px solid #8b683f;box-shadow:inset 0 1px 0 #ffffff1c,0 4px 12px #0009}
+.pan b{color:#f3c66e;text-shadow:0 1px 2px #000}
+.b,.st{background:linear-gradient(180deg,rgba(34,28,35,.97),rgba(12,11,16,.98));border:1px solid #6c5137;box-shadow:inset 0 1px 0 #ffffff17,0 3px 8px #0008;color:#f5eee4}
+.b.join{background:linear-gradient(180deg,#187a54,#0b3b2d);border-color:#48bd8a}
+.b.don{background:linear-gradient(180deg,#a84c24,#4a2017);border-color:#d58b4b}
+.b.vip{background:linear-gradient(180deg,#6944a5,#271a48);border-color:#a98be6}
+.b.evt{background:linear-gradient(180deg,#9b2932,#45131d);border-color:#dc6c5d}
+#cadeaux{background:linear-gradient(145deg,#211b22,#0d0c12);color:#f7e8d0;border:1px solid #a87a3d;border-bottom:4px solid #51351d;box-shadow:0 4px 14px #0009;padding-top:5px}
+#cadeaux .tit{color:#f4c66b;text-shadow:0 1px 4px #000;letter-spacing:.08em}
+.cel{background:linear-gradient(180deg,#332832,#17131b);border:1px solid #6d4d3c;color:#f6e8d7}
+.cel b{color:#ffe0a0}.cel span,.cel i{color:#e5d6c5}.cel i{color:#e7ad4d}
+.cel.r{background:linear-gradient(180deg,#54202c,#24121a);border-color:#b84b5a}
+.cel.z{background:linear-gradient(180deg,#382650,#171324);border-color:#8062ba}
+.cel.g{background:linear-gradient(180deg,#5b301c,#21140f);border-color:#bd7138}
+#ko{background:linear-gradient(145deg,#24151b,#0d0b10);border-color:#e0a344;box-shadow:0 0 20px #000b}
+#effet{box-shadow:0 5px 20px #0009;border-color:#f5d17c}
+#champ{background:linear-gradient(180deg,#ffe5a0,#c88a2d)!important;border:2px solid #fff0bd;box-shadow:0 5px 20px #000a,0 0 20px #e6a43d}
+@media (max-width:390px){#barre button{font-size:calc(var(--u)*11.5);padding:0 calc(var(--u)*3)}#cotes{gap:calc(var(--u)*35)}}
+
 </style>
 </head>
 <body class="accueil">
@@ -1559,25 +1593,25 @@ const Scene = {
     this.nuage(g, W * .06, this.haut + 4 * U, 1); this.nuage(g, W * .7, this.haut - 8 * U, 1.1);
     const N = 44, P = (r, y, a) => [Math.cos(a) * r, y, Math.sin(a) * r], omb = a => .82 + .2 * Math.cos(a - 2.5); const seg = []; for (let i = 0; i < N; i++) { const a = i / N * 6.28319 + .0714, b = a + 6.28319 / N; seg.push([a, b, (a + b) / 2, i]); } seg.sort((p, q) => Math.sin(q[2]) - Math.sin(p[2])); this.sieges = [];
     // parvis au premier plan
-    this.qd(g, [-60, -2.2, -21], [60, -2.2, -21], [60, -2.2, 6], [-60, -2.2, 6], this.c('#b99468', .86)); for (let i = -8; i < 8; i++) for (let j = 0; j < 6; j++) if ((i + j) & 1) this.qd(g, [i * 2.6, -2.2, -19 + j * 2.4], [i * 2.6 + 2.5, -2.2, -19 + j * 2.4], [i * 2.6 + 2.5, -2.2, -16.7 + j * 2.4], [i * 2.6, -2.2, -16.7 + j * 2.4], this.c('#c8a478', .9));
-    const R0 = 7.75, PIE = ['#e9d2a6', '#dcc090'], murs = ['#d9bd8c', '#cdae7b'];
+    this.qd(g, [-60, -2.2, -21], [60, -2.2, -21], [60, -2.2, 6], [-60, -2.2, 6], this.c('#17151b', .86)); for (let i = -8; i < 8; i++) for (let j = 0; j < 6; j++) if ((i + j) & 1) this.qd(g, [i * 2.6, -2.2, -19 + j * 2.4], [i * 2.6 + 2.5, -2.2, -19 + j * 2.4], [i * 2.6 + 2.5, -2.2, -16.7 + j * 2.4], [i * 2.6, -2.2, -16.7 + j * 2.4], this.c('#29242b', .9));
+    const R0 = 7.75, PIE = ['#40353d', '#302830'], murs = ['#4a3940', '#342a31'];
     for (const [a, b, m, i] of seg) {
       const s = Math.sin(m), K = s > .02 ? 5 : s > -.16 ? 4 : s > -.3 ? 2 : s > -.42 ? 1 : 0, o = omb(m), c = i & 1; const bas = .15, hm = K ? 1.55 : .5;
       if (K) { // gradins : contremarche (face avant) + assise (dessus), du haut vers le bas
         const r = k2 => R0 + .5 + k2 * 1.3, y = k2 => hm + k2 * .82; const rt = r(K), yt = y(K);
-        if (s > .02) { this.qd(g, P(rt, yt - .8, a), P(rt, yt - .8, b), P(rt, yt + 3.1, b), P(rt, yt + 3.1, a), this.c(murs[c], o * .92), 1); const z = .22, a1 = a + (b - a) * z, b1 = b - (b - a) * z; this.qd(g, P(rt - .02, yt, a1), P(rt - .02, yt, b1), P(rt - .02, yt + 1.9, b1), P(rt - .02, yt + 1.9, a1), this.c('#5b4636', .8)); const am = (a1 + b1) / 2; this.poly(g, [this.p(...P(rt - .02, yt + 1.88, a1)), this.p(...P(rt - .02, yt + 2.4, a1 + (am - a1) * .45)), this.p(...P(rt - .02, yt + 2.4, b1 - (b1 - am) * .45)), this.p(...P(rt - .02, yt + 1.88, b1))], this.c('#5b4636', .8)); this.qd(g, P(rt - .15, yt + 2.75, a), P(rt - .15, yt + 2.75, b), P(rt - .15, yt + 3.2, b), P(rt - .15, yt + 3.2, a), this.c('#f3e2bd', o)); this.qd(g, P(rt - .15, yt + 3.2, a), P(rt - .15, yt + 3.2, b), P(rt + .6, yt + 3.2, b), P(rt + .6, yt + 3.2, a), this.c('#f3e2bd', 1.1)); if (i % 3 === 0) this.qd(g, P(rt - .2, yt + 1.2, a + .02), P(rt - .2, yt + 1.2, a + .1), P(rt - .2, yt + 2.9, a + .1), P(rt - .2, yt + 2.9, a + .02), this.c(['#d8392f', '#2f6fe0', '#f0b400'][i / 3 % 3], .95)); }
+        if (s > .02) { this.qd(g, P(rt, yt - .8, a), P(rt, yt - .8, b), P(rt, yt + 3.1, b), P(rt, yt + 3.1, a), this.c(murs[c], o * .92), 1); const z = .22, a1 = a + (b - a) * z, b1 = b - (b - a) * z; this.qd(g, P(rt - .02, yt, a1), P(rt - .02, yt, b1), P(rt - .02, yt + 1.9, b1), P(rt - .02, yt + 1.9, a1), this.c('#211a22', .8)); const am = (a1 + b1) / 2; this.poly(g, [this.p(...P(rt - .02, yt + 1.88, a1)), this.p(...P(rt - .02, yt + 2.4, a1 + (am - a1) * .45)), this.p(...P(rt - .02, yt + 2.4, b1 - (b1 - am) * .45)), this.p(...P(rt - .02, yt + 1.88, b1))], this.c('#211a22', .8)); this.qd(g, P(rt - .15, yt + 2.75, a), P(rt - .15, yt + 2.75, b), P(rt - .15, yt + 3.2, b), P(rt - .15, yt + 3.2, a), this.c('#bd8a3d', o)); this.qd(g, P(rt - .15, yt + 3.2, a), P(rt - .15, yt + 3.2, b), P(rt + .6, yt + 3.2, b), P(rt + .6, yt + 3.2, a), this.c('#bd8a3d', 1.1)); if (i % 3 === 0) this.qd(g, P(rt - .2, yt + 1.2, a + .02), P(rt - .2, yt + 1.2, a + .1), P(rt - .2, yt + 2.9, a + .1), P(rt - .2, yt + 2.9, a + .02), this.c(['#9e2931', '#49345d', '#d49a32'][i / 3 % 3], .95)); }
         for (let q = K - 1; q >= 0; q--) { this.qd(g, P(r(q), y(q), a), P(r(q), y(q), b), P(r(q + 1), y(q), b), P(r(q + 1), y(q), a), this.c(PIE[(c + q) & 1], 1.02), 1); if (s > .02 && q < K) { if (q > 0) this.qd(g, P(r(q), y(q - 1), a), P(r(q), y(q - 1), b), P(r(q), y(q), b), P(r(q), y(q), a), this.c(murs[(c + q) & 1], o * .8), 1); } const n = Math.max(1, Math.round((b - a) * (r(q) + .7) / 1.0)); for (let z = 0; z < n; z++) this.sieges.push([a + (b - a) * (z + .5) / n, r(q) + .72, y(q), s]); }
       }
-      if (s > .02) { this.qd(g, P(R0, bas, a), P(R0, bas, b), P(R0, hm, b), P(R0, hm, a), this.c(murs[c], o * .95), 1); this.qd(g, P(R0, hm - .28, a), P(R0, hm - .28, b), P(R0, hm, b), P(R0, hm, a), this.c('#f3e2bd', o)); if (i % 3 === 1 && Math.abs(m - 1.5708) > .32) { const w = .045; this.qd(g, P(R0 - .03, .45, m - w), P(R0 - .03, .45, m + w), P(R0 - .03, 1.35, m + w), P(R0 - .03, 1.35, m - w), this.c(['#d8392f', '#2f6fe0', '#f0b400'][(i / 3 | 0) % 3], 1)); } }
-      this.qd(g, P(R0, hm, a), P(R0, hm, b), P(R0 + .5, hm, b), P(R0 + .5, hm, a), this.c('#f3e2bd', 1.08), 1); if (s < -.02) { this.qd(g, P(R0 + .5, -2.2, a), P(R0 + .5, -2.2, b), P(R0 + .5, hm, b), P(R0 + .5, hm, a), this.c(murs[c], omb(m) * .9), 1); if (c) this.qd(g, P(R0 + .52, -1.4, a + .03), P(R0 + .52, -1.4, b - .03), P(R0 + .52, -.1, b - .03), P(R0 + .52, -.1, a + .03), this.c('#a9875a', .86)); }
+      if (s > .02) { this.qd(g, P(R0, bas, a), P(R0, bas, b), P(R0, hm, b), P(R0, hm, a), this.c(murs[c], o * .95), 1); this.qd(g, P(R0, hm - .28, a), P(R0, hm - .28, b), P(R0, hm, b), P(R0, hm, a), this.c('#bd8a3d', o)); if (i % 3 === 1 && Math.abs(m - 1.5708) > .32) { const w = .045; this.qd(g, P(R0 - .03, .45, m - w), P(R0 - .03, .45, m + w), P(R0 - .03, 1.35, m + w), P(R0 - .03, 1.35, m - w), this.c(['#9e2931', '#49345d', '#d49a32'][(i / 3 | 0) % 3], 1)); } }
+      this.qd(g, P(R0, hm, a), P(R0, hm, b), P(R0 + .5, hm, b), P(R0 + .5, hm, a), this.c('#bd8a3d', 1.08), 1); if (s < -.02) { this.qd(g, P(R0 + .5, -2.2, a), P(R0 + .5, -2.2, b), P(R0 + .5, hm, b), P(R0 + .5, hm, a), this.c(murs[c], omb(m) * .9), 1); if (c) this.qd(g, P(R0 + .52, -1.4, a + .03), P(R0 + .52, -1.4, b - .03), P(R0 + .52, -.1, b - .03), P(R0 + .52, -.1, a + .03), this.c('#72502c', .86)); }
     }
     // sable
-    const cercle = (r, col, y = .02) => { g.beginPath(); for (let i = 0; i <= 60; i++) { const q = this.p(Math.cos(i / 60 * 6.2832) * r, y, Math.sin(i / 60 * 6.2832) * r); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.fillStyle = col; g.fill(); }; cercle(R0 + .02, this.c('#302c2a', 1)); cercle(R0 - .22, this.c('#625044', 1)); cercle(5.6, this.c('#211e1d', 1)); cercle(2.25, this.c('#8d2925', .97)); cercle(2.02, this.c('#211e1d', 1)); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.2832; this.qd(g, [Math.cos(a - .1) * 1.05, .03, Math.sin(a - .1) * 1.05], [Math.cos(a + .1) * 1.05, .03, Math.sin(a + .1) * 1.05], [Math.cos(a + .03) * 1.85, .03, Math.sin(a + .03) * 1.85], [Math.cos(a - .03) * 1.85, .03, Math.sin(a - .03) * 1.85], this.c('#d6a64d', 1)); } cercle(.85, this.c('#d6a64d', 1));
-    let sd = 7; const rd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 190; i++) { const a = rd() * 6.2832, r = Math.sqrt(rd()) * 7.3, q = this.p(Math.cos(a) * r, .02, Math.sin(a) * r), z = (1 + rd() * 2.2) * U; g.fillStyle = this.c(i % 3 ? '#65513a' : '#b58a4d', 1); g.fillRect(q[0], q[1], z * 1.6, z * .7); }
+    const cercle = (r, col, y = .02) => { g.beginPath(); for (let i = 0; i <= 60; i++) { const q = this.p(Math.cos(i / 60 * 6.2832) * r, y, Math.sin(i / 60 * 6.2832) * r); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.fillStyle = col; g.fill(); }; cercle(R0 + .02, this.c('#17151b', 1)); cercle(R0 - .22, this.c('#332832', 1)); cercle(5.6, this.c('#211b23', 1)); cercle(2.25, this.c('#70232b', .97)); cercle(2.02, this.c('#211b23', 1)); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.2832; this.qd(g, [Math.cos(a - .1) * 1.05, .03, Math.sin(a - .1) * 1.05], [Math.cos(a + .1) * 1.05, .03, Math.sin(a + .1) * 1.05], [Math.cos(a + .03) * 1.85, .03, Math.sin(a + .03) * 1.85], [Math.cos(a - .03) * 1.85, .03, Math.sin(a - .03) * 1.85], this.c('#d49a32', 1)); } cercle(.85, this.c('#d49a32', 1));
+    let sd = 7; const rd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 190; i++) { const a = rd() * 6.2832, r = Math.sqrt(rd()) * 7.3, q = this.p(Math.cos(a) * r, .02, Math.sin(a) * r), z = (1 + rd() * 2.2) * U; g.fillStyle = this.c(i % 3 ? '#3d3030' : '#b17b35', 1); g.fillRect(q[0], q[1], z * 1.6, z * .7); }
     // porte principale au fond
-    const pz = Math.sqrt(R0 * R0 - 1.5); this.qd(g, [-1.25, .05, pz], [1.25, .05, pz], [1.25, 2.15, pz], [-1.25, 2.15, pz], this.c('#2b1f1a', 1)); for (const x of [-1.5, 1.5]) this.boite(g, x, 0, pz - .15, .5, 2.4, .5, '#f3e2bd'); this.boite(g, 0, 2.3, pz - .15, 3.7, .45, .55, '#e0483e'); this.pz = pz; for (const [x, z] of [[-6.25, 3.8], [6.25, 3.8]]) { this.boite(g, x, 0, z, .5, 1.1, .5, '#8b6b48'); this.boite(g, x, 1.1, z, .8, .25, .8, '#5b4636'); }
+    const pz = Math.sqrt(R0 * R0 - 1.5); this.qd(g, [-1.25, .05, pz], [1.25, .05, pz], [1.25, 2.15, pz], [-1.25, 2.15, pz], this.c('#120f16', 1)); for (const x of [-1.5, 1.5]) this.boite(g, x, 0, pz - .15, .5, 2.4, .5, '#bd8a3d'); this.boite(g, 0, 2.3, pz - .15, 3.7, .45, .55, '#8d202c'); this.pz = pz; for (const [x, z] of [[-6.25, 3.8], [6.25, 3.8]]) { this.boite(g, x, 0, z, .5, 1.1, .5, '#3a2a2a'); this.boite(g, x, 1.1, z, .8, .25, .8, '#211a22'); }
     // foule
-    const F = ['#e0483e', '#3f7fe0', '#f0b400', '#3aa860', '#8a4fd0', '#f4f1e6', '#f08a1c', '#22a5a5'], PE = ['#ffd9b3', '#e6ad7c', '#b97a48', '#7f5232']; this.sieges.sort((a, b) => Math.sin(b[0]) * b[1] - Math.sin(a[0]) * a[1]);
+    const F = ['#8d202c', '#3f7fe0', '#d49a32', '#3aa860', '#8a4fd0', '#f4f1e6', '#f08a1c', '#22a5a5'], PE = ['#ffd9b3', '#e6ad7c', '#b97a48', '#7f5232']; this.sieges.sort((a, b) => Math.sin(b[0]) * b[1] - Math.sin(a[0]) * a[1]);
     for (const haut of [0, 1]) { const [c, h] = neuf(this['fo' + haut]); this['fo' + haut] = c; h.clearRect(0, 0, W, H); sd = 99; for (const [a, r, y] of this.sieges) { const v = rd(), ha = F[rd() * 8 | 0], pe = PE[rd() * 4 | 0]; if (v < .1) continue; const q = this.p(Math.cos(a) * r, y + (haut ? .22 : 0), Math.sin(a) * r), s = q[2], X = q[0], Y = q[1]; if (X < -s || X > W + s || Y < 0) continue; const w = .56 * s, d = .13 * s; h.fillStyle = this.c(ha, .72); h.fillRect(X + w / 2, Y - .62 * s, d, .62 * s); h.fillStyle = this.c(ha, 1); h.fillRect(X - w / 2, Y - .62 * s, w, .62 * s); if (haut) { h.fillRect(X - w / 2 - .14 * s, Y - 1.08 * s, .16 * s, .55 * s); h.fillRect(X + w / 2, Y - 1.08 * s, .16 * s, .55 * s); } h.fillStyle = this.c(pe, .74); h.fillRect(X + .21 * s, Y - 1.05 * s, .1 * s, .42 * s); h.fillStyle = this.c(pe, 1); h.fillRect(X - .21 * s, Y - 1.05 * s, .42 * s, .42 * s); h.fillStyle = this.c('#3a2417', 1); h.fillRect(X - .21 * s, Y - 1.1 * s, .5 * s, .13 * s); h.fillRect(X - .11 * s, Y - .87 * s, .07 * s, .08 * s); h.fillRect(X + .07 * s, Y - .87 * s, .07 * s, .08 * s); } }
   },
   foule(g) { const n = 11, w = this.W / n, k = this.dpr, fort = this.vague > 0 || G.fete > 0 || G.phase === 'champion', fig = this.qualite() >= 2 && !fort; const y0 = 0, h = Math.min(this.H, this.cy + this.s0 * 3); for (let i = 0; i < n; i++) { const on = !fig && (fort ? Math.sin(this.t * 9 - i * .9) > -.1 : Math.sin(this.t * 1.3 - i * .75) > .93), im = on ? this.fo1 : this.fo0; g.drawImage(im, i * w * k, y0, w * k + 1, h * k, i * w, 0, w + 1 / k, h); } },
