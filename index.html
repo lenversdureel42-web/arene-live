@@ -82,7 +82,7 @@ html,body{background:#100d12;color:#fff}
 <body class="accueil">
 <div id="sonde"></div><canvas id="scene"></canvas>
 <div id="ui">
-  <header id="barre"><button id="bPause" type="button">Pause</button><button id="bPlein" type="button">Plein écran</button><button id="bSon" type="button">Son</button><button id="bRegl" type="button">Réglages</button><div id="etat" class="etat off"><span class="pill"><i></i><span id="etatTxt">Hors ligne</span></span><span class="ver">Arène Live — version 2.1</span></div></header>
+  <header id="barre"><button id="bPause" type="button">Pause</button><button id="bPlein" type="button">Plein écran</button><button id="bSon" type="button">Son</button><button id="bRegl" type="button">Réglages</button><div id="etat" class="etat off"><span class="pill"><i></i><span id="etatTxt">Hors ligne</span></span><span class="ver">Arène Live — version 2.3</span></div></header>
   <div id="join"><b>ÉCRIS JOIN</b><span id="joinSous">dans le chat pour combattre</span></div>
   <div id="compteurs"><div class="cpt"><span>COMBATTANTS</span><b id="nReste">0</b></div><div class="cpt m"><span>MANCHE</span><b id="nManche">1</b></div><div class="cpt lik"><span>OBJECTIF LIKES</span><b id="likesTxt">0</b><div class="jauge"><div id="jaugeIn"></div></div></div></div>
   <div id="cotes"><div class="pan"><b id="clT">TOP CHAMPIONS</b><p><span id="cN0"></span><i id="cV0"></i></p><p><span id="cN1"></span><i id="cV1"></i></p><p><span id="cN2"></span><i id="cV2"></i></p></div><div class="pan f"><b>FILE D'ATTENTE <i id="fPlus"></i></b><p><span id="f0"></span></p><p><span id="f1"></span></p><p><span id="f2"></span></p></div></div>
@@ -95,7 +95,7 @@ html,body{background:#100d12;color:#fff}
 <div id="gros" class="sur"></div><div id="meme" class="sur"><b id="meL"></b><span id="meN"></span></div>
 <div id="couverture"><h1>ARÈNE LIVE<small>Dernier Debout</small></h1><p class="grosse"><b>ÉCRIS JOIN</b> dans le chat pour combattre !</p><div class="bas"><button id="go" type="button">▶ Lancer le live</button><button id="goDemo" type="button">Essayer en mode démo</button></div></div>
 <button id="voilePause" type="button"><b>PAUSE</b><span>Toucher pour reprendre</span></button>
-<aside id="reglages" aria-label="Réglages"><div class="rh"><div><b>Réglages</b><span>Arène Live — version 2.1</span></div><button id="retour" type="button">Retour au jeu</button></div><div id="accordeon"></div></aside>
+<aside id="reglages" aria-label="Réglages"><div class="rh"><div><b>Réglages</b><span>Arène Live — version 2.3</span></div><button id="retour" type="button">Retour au jeu</button></div><div id="accordeon"></div></aside>
 <script>
 'use strict';
 /* ===================== SÉCURITÉ : filtre AVANT tout ===================== */
@@ -1617,7 +1617,7 @@ const Scene = {
     for (let f = 0; f < 6; f++) { const I = FACES[f], a = I[0] * 2, c = I[1] * 2, k = I[2] * 2, l = I[3] * 2; if ((q[c] - q[a]) * (q[k + 1] - q[a + 1]) - (q[c + 1] - q[a + 1]) * (q[k] - q[a]) >= 0) continue; const om = P.simple ? (f === 4 ? 1.1 : f < 2 ? .96 : .8) : f === 4 ? 1.12 : f === 5 ? .55 : P.omb[f]; g.beginPath(); g.moveTo(q[a], q[a + 1]); g.lineTo(q[c], q[c + 1]); g.lineTo(q[k], q[k + 1]); g.lineTo(q[l], q[l + 1]); g.closePath(); const cc = this.c(col, om); g.fillStyle = cc; g.fill(); if (!P.simple) { g.strokeStyle = cc; g.lineWidth = .7; g.stroke(); } }
   },
   face4(g, P, x, y, w, h, z, col, k = 1, ang = 0) { const { ca, sa, e } = P, f = (i, j) => { if (ang) { const a = i - x - w / 2, b = j - y - h / 2; i = x + w / 2 + a * Math.cos(ang) - b * Math.sin(ang); j = y + h / 2 + a * Math.sin(ang) + b * Math.cos(ang); } return this.p(P.u + (i * ca + z * sa) * e, P.y + j * e, P.v + (i * sa - z * ca) * e); }; this.poly(g, [f(x, y), f(x + w, y), f(x + w, y + h), f(x, y + h)], this.c(col, k)); },
-  ombre(g, u, v, r) { const [a, b, s] = this.p(u, .02, v); g.fillStyle = 'rgba(70,40,10,.3)'; g.beginPath(); g.ellipse(a, b, r * s, r * s * .55, 0, 0, 7); g.fill(); },
+  ombre(g, u, v, r) { const [a, b, s] = this.p(u, .02, v); g.fillStyle = 'rgba(8,5,8,.52)'; g.beginPath(); g.ellipse(a, b + 1.5 * this.U, r * 1.12 * s, r * .48 * s, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(0,0,0,.32)'; g.beginPath(); g.ellipse(a, b + 1.5 * this.U, r * .58 * s, r * .24 * s, 0, 0, 7); g.fill(); },
   gladiateur(g, f) {
     const cl = f.classe, C = f.C, t = this.t, ql = this.qualite(), P = f.P || (f.P = { tmp: new Float64Array(16), omb: [1, 1, 1, 1] }), or = f.abo || f.dore > 0, br = cl === 'brute'; P.u = f.x; P.v = f.y; P.y = 0; P.e = (br ? 1.02 : .9) * (f.humain ? 1.04 : 1); P.simple = ql >= 4; P.ti = 0; let a = f.a;
     if (f.da === undefined) f.da = a; let d = a - f.da; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; f.da += d * .25; a = f.da; const vict = G.phase === 'champion' && f === Combat.gagnant, danse = f.danseT > 0 && f.vif; if (vict || danse) a = Math.sin(t * 2) * .4;
@@ -1631,14 +1631,67 @@ const Scene = {
     const L = [];
     L.push([-.24, () => { B([-.26, .5, 0, .4, .86, .46, .95, jb], pe); if (ql < 3) B([-.26, .3, .04, .46, .42, .54, .95, jb], met); }], [.24, () => { B([.26, .5, 0, .4, .86, .46, .95, -jb], pe); if (ql < 3) B([.26, .3, .04, .46, .42, .54, .95, -jb], met); }]);
     L.push([0, () => { B([0, .98, 0, 1.06, .36, .66], cuir); B([0, 1.55, 0, br ? 1.36 : 1.14, .92, .66], br ? pe : tun); if (front) { if (br) { this.face4(g, P, -.16, 1.1, .3, .92, .34, cuir, 1, .5); this.face4(g, P, -.12, 1.48, .24, .24, .35, met); } else { this.face4(g, P, -.42, 1.34, .84, .56, .34, met, .96); this.face4(g, P, -.03, 1.34, .06, .56, .345, cuir); this.face4(g, P, -.42, 1.56, .84, .05, .345, cuir); } for (let i = 0; i < 4; i++) this.face4(g, P, -.46 + i * .25, .8, .17, .3, .34, i & 1 ? tun : met, .95); } }]);
-    const bras = (s, sw, ro) => { B([s * EP, 1.52, 0, br ? .42 : .34, .74, .42, 1.88, sw, ro, s * EP], pe); if (ql < 3) B([s * EP, 1.22, 0, br ? .46 : .39, .26, .46, 1.88, sw, ro, s * EP], met); B([s * EP, 1.9, 0, .5, .24, .6], met); };
+    const bras = (s, sw, ro) => { B([s * EP, 1.52, 0, br ? .42 : .34, .74, .42, 1.88, sw, ro, s * EP], pe); B([s * EP, 1.22, 0, br ? .46 : .39, .26, .46, 1.88, sw, ro, s * EP], cuir); B([s * EP, 1.9, 0, .58, .3, .66], met); B([s * EP, 1.94, .32, .34, .18, .12], acierClair); B([s * EP, 1.55, .25, .42, .28, .1], acier); };
     L.push([EP, () => { const w = (x, y, z, a1, b1, c1, col) => B([x, y, z + dz, a1, b1, c1, 1.88, sD, rD, EP], X(col)); if (cl === 'archer') { bras(1, vict || danse ? sD : .9 + dz, .1); return; } if (cl === 'lancier') { const ht = vict || danse; bras(1, ht ? sD : .3, ht ? rD : .05); if (ht) { w(EP, 1.12, .5, .1, .1, 2.6, '#8a5a34'); w(EP, 1.12, 1.95, .24, .16, .5, '#e8eef8'); return; } B([EP, 1.15, .9 + dz, .1, .1, 3.3], X('#8a5a34')); B([EP, 1.15, 2.72 + dz, .24, .16, .5], X('#e8eef8')); return; } bras(1, sD, rD); if (cl === 'gladiateur') { w(EP, 1.12, .34, .42, .12, .12, '#8a5a34'); w(EP, 1.12, .98, .15, .16, 1.2, or ? '#ffe27a' : '#e8eef8'); } else if (cl === 'brute') { w(EP, 1.12, .75, .14, .14, 1.6, '#6b4226'); w(EP, 1.12, 1.65, .62, .62, .66, '#59606f'); } else { w(EP, 1.12, .8, .13, .14, 1, '#e8eef8'); } }]);
     L.push([-EP, () => { if (cl === 'archer') { const s2 = danse || vict ? sG : 1.5; bras(-1, s2, -.05); const w = (y, z, h, d2) => B([-EP, y, z, .1, h, d2, 1.88, s2, -.05, -EP], X('#8a5a34')); w(1.05, 0, .12, 1.1); w(1.2, .68, .12, .4); w(1.2, -.68, .12, .4); return; } bras(-1, sG, rG); if (cl === 'gladiateur') { const y = 1.35 + leve * .42, z = .55 + leve * .15; B([-.66, y, z, .98, 1.16, .13], X(or ? '#ffcf33' : '#c62f28')); if (P.ca > .1) { this.face4(g, P, -.72, y - .58, .12, 1.16, z + .075, '#f0b400'); this.face4(g, P, -.86, y - .2, .4, .4, z + .08, '#f0b400', 1, .78); } } else if (cl === 'lames') B([-EP, 1.12, .8, .13, .14, 1, 1.88, sG, rG, -EP], X('#e8eef8')); else if (cl === 'lancier' && ql < 3) B([-.72, 1.4 + leve * .4, .42, .62, .62, .12], met); }]);
     L.map(x => [x[0] * P.sa, x[1]]).sort((p, q) => q[0] - p[0]).forEach(x => x[1]()); if (cl === 'archer' && dos && ql < 3) { B([.12, 1.65, -.42, .3, .85, .2], cuir); B([.12, 2.12, -.42, .22, .16, .14], X('#f4f1e6')); }
-    // tête adulte, casque propre à la classe
-    B([0, 2.36, .02, .78, .74, .74], pe); if (front) this.tete(g, P, f, cl, t); const H = cl === 'gladiateur' ? () => { B([0, 2.7, -.02, .92, .3, .9], met); B([0, 2.42, -.3, .92, .66, .34], met); if (P.ca > -.2) { B([-.42, 2.36, .1, .1, .5, .62], met); B([.42, 2.36, .1, .1, .5, .62], met); } B([0, 3.0, -.05, .16, .34, 1.05], X('#d8392f')); }
-      : cl === 'lancier' ? () => { B([0, 2.72, -.02, .9, .26, .88], met); B([0, 2.45, -.32, .9, .6, .3], met); B([0, 2.98, -.02, .5, .28, .5], met); B([0, 3.2, -.2, .14, .5, .5], X('#2f6fe0')); } : cl === 'archer' ? () => { B([0, 2.72, -.05, .94, .3, .92], tun); B([0, 2.36, -.36, .94, .78, .28], tun); B([0, 2.9, -.28, .5, .24, .5], tun); B([-.43, 2.38, 0, .1, .6, .7], tun); B([.43, 2.38, 0, .1, .6, .7], tun); }
-      : cl === 'brute' ? () => { B([0, 2.74, 0, .94, .32, .92], met); for (const s of [-1, 1]) { B([s * .62, 2.78, 0, .36, .2, .22], X('#f4ecd8')); B([s * .76, 3.0, 0, .16, .34, .18], X('#f4ecd8')); } } : () => { B([0, 2.76, -.02, .86, .22, .84], X('#33241c')); B([0, 2.58, 0, .86, .14, .84], tun); B([0, 2.45, -.5, .2, .6, .16], tun); }; H();
+    // Armure de gladiateur : silhouette adulte, volumes superposés et visière fermée
+    // La peau n'est plus un visage cubique exposé : chaque classe porte un casque identifiable.
+    const sombre = X('#20232b'), acier = X(or ? '#e2b84f' : '#8995a5'), acierClair = X(or ? '#ffe08a' : '#c8d0d9'), cuirFonce = X('#39251e'), accent = X(C.c);
+    // Bottes et grèves segmentées : elles donnent du poids à la silhouette.
+    for (const side of [-1, 1]) {
+      B([side * .26, .22, -.01, .48, .34, .55], cuirFonce);
+      B([side * .26, .57, -.01, .43, .48, .5], acier);
+      B([side * .26, .82, -.01, .47, .12, .53], acierClair);
+      // Genouillère rivetée
+      B([side * .26, .86, .27, .32, .22, .12], acierClair);
+      B([side * .26, .86, .345, .09, .09, .035], X('#332b2b'));
+    }
+    // Plastron en couches, ceinture et plaques latérales.
+    B([0, 1.53, -.015, 1.22, .98, .78], cuirFonce);
+    B([0, 1.62, .365, 1.08, .83, .16], acier);
+    B([0, 1.66, .46, .72, .62, .075], acierClair);
+    B([0, 1.34, .51, .28, .25, .055], accent);
+    B([0, 1.12, .405, 1.12, .16, .18], X('#4a3023'));
+    B([0, 1.12, .51, .2, .2, .08], acierClair);
+    for (const side of [-1, 1]) {
+      B([side * .58, 1.53, .02, .24, .72, .56], acier);
+      B([side * .68, 1.82, .02, .48, .38, .58], acierClair);
+      B([side * .68, 1.82, .325, .12, .12, .07], X('#25252b'));
+    }
+    // Col et casque intégral : visière étroite au lieu de grands yeux enfantins.
+    B([0, 2.08, .02, .58, .24, .58], cuirFonce);
+    B([0, 2.39, .02, .86, .78, .82], acier);
+    B([0, 2.62, .405, .72, .25, .075], acierClair);
+    B([0, 2.38, .455, .68, .16, .07], sombre);
+    B([0, 2.36, .50, .5, .045, .025], X(or ? '#ffd96a' : '#9bc4d8'));
+    B([0, 2.78, .02, .68, .16, .68], acierClair);
+    // Détails propres à chaque classe : cimier, nasal, capuche ou cornes stylisées.
+    if (cl === 'gladiateur') {
+      B([0, 2.93, -.02, .16, .48, .18], accent);
+      B([0, 3.13, -.02, .72, .12, .18], X('#9d1f25'));
+      B([0, 2.38, .55, .13, .32, .06], acierClair);
+    } else if (cl === 'lancier') {
+      B([0, 2.98, -.02, .18, .5, .2], accent);
+      B([0, 3.18, -.02, .52, .12, .16], X('#244f9d'));
+      B([-.43, 2.4, .18, .12, .48, .22], acierClair);
+      B([.43, 2.4, .18, .12, .48, .22], acierClair);
+    } else if (cl === 'archer') {
+      B([0, 2.77, -.18, .98, .28, .5], cuirFonce);
+      B([0, 2.91, -.12, .76, .12, .42], accent);
+      B([-.48, 2.39, .08, .12, .52, .18], cuirFonce);
+      B([.48, 2.39, .08, .12, .52, .18], cuirFonce);
+    } else if (cl === 'brute') {
+      B([-.48, 2.82, .02, .22, .32, .3], acierClair);
+      B([.48, 2.82, .02, .22, .32, .3], acierClair);
+      B([-.55, 3.02, -.02, .16, .42, .18], X('#ded0b3'));
+      B([.55, 3.02, -.02, .16, .42, .18], X('#ded0b3'));
+      B([0, 2.32, .55, .62, .1, .1], sombre);
+    } else {
+      B([0, 2.92, -.08, .24, .34, .22], accent);
+      B([0, 2.76, .43, .76, .12, .08], sombre);
+      B([0, 2.36, .56, .12, .3, .07], acierClair);
+    }
     if (f.champion) for (const [x, z] of [[0, 0]]) { const y = cl === 'gladiateur' || cl === 'lancier' ? 3.42 : 3.12; B([x, y, z, .78, .18, .78], '#ffd23e'); for (const s of [[-.3, .3], [.3, .3], [0, .3], [-.3, -.3], [.3, -.3]]) B([s[0], y + .2, s[1], .15, .24, .15], '#ffe98a'); }
     if (!f.vif && f.koT < 2 && f.koT > .25) { const q = this.p(f.x, .9 + Math.max(0, f.koT - 1) * 2.4, f.y); for (let i = 0; i < 4; i++) { const k = t * 5 + i * 1.57, x = q[0] + Math.cos(k) * .62 * q[2], y = q[1] - .3 * q[2] + Math.sin(k) * .22 * q[2], r = .16 * q[2]; g.save(); g.translate(x, y); g.rotate(.78); g.fillStyle = '#ffd23e'; g.fillRect(-r / 2, -r / 2, r, r); g.rotate(.78); g.fillRect(-r / 2, -r / 2, r, r); g.restore(); } if (f.koT > 1) { const w = q[2]; g.fillStyle = '#fff'; g.fillRect(q[0] - .9 * w, q[1] + .1 * w, 1.8 * w, .35 * w); g.fillRect(q[0] - .5 * w, q[1] - .12 * w, 1 * w, .3 * w); } }
   },
@@ -1664,6 +1717,9 @@ const Scene = {
   },
   dessine(dt) {
     this.maj(dt); this.decor(); const g = this.x, k = this.dpr, U = this.U, ql = this.qualite(), z = this.zoom, q0 = this.p(this.fx, 1, this.fy), cible = (this.haut + this.bas) / 2 + 20 * U, zz = (z - 1) / .55; let ox = q0[0] + (this.W / 2 - q0[0]) * Math.min(1, zz * .8), oy = q0[1] + (cible - q0[1]) * Math.min(1, zz * .8); let tx = ox - q0[0] * z, ty = oy - q0[1] * z; tx = Math.min(0, Math.max(this.W - this.W * z, tx)); ty = Math.min(0, Math.max(this.H - this.H * z, ty)); g.setTransform(k * z, 0, 0, k * z, k * tx, k * ty); g.lineJoin = 'round'; if (this.artReady) { g.drawImage(this.art, 0, 0, this.W, this.H); } else { g.drawImage(this.bg, 0, 0, this.W, this.H); this.foule(g); this.herse(g); this.flammes(g); }
+    // Recalage du plan dynamique sur le sable du nouveau décor : combattants,
+    // ombres, effets et étiquettes descendent ensemble pour rester au contact du sol.
+    g.save(); g.translate(0, 34 * U);
     for (const o of this.ondes) { const q = this.p(o.x, .05, o.y), r = (.6 + o.t * 6) * q[2]; g.globalAlpha = 1 - o.t / .55; g.strokeStyle = o.c; g.lineWidth = 5 * U; g.beginPath(); g.ellipse(q[0], q[1], r, r * .57, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
     for (const o of Combat.zones) if (o.type === 'vortex') { const al = Math.min(1, o.t * 3, (2.4 - o.t) * 3); g.globalAlpha = Math.max(0, al) * .85; for (let i = 0; i < 4; i++) { const r = 3.6 - i * .85, a0 = this.t * (5 + i * 2); g.strokeStyle = ['#7a4bff', '#4c9bff', '#5ce1ff', '#ffffff'][i]; g.lineWidth = (12 - 2 * i) * U; g.beginPath(); for (let j = 0; j <= 14; j++) { const a = a0 + j / 14 * 4.6, rr = r * (1 - j / 26), q = this.p(o.x + Math.cos(a) * rr, .06 + i * .5, o.y + Math.sin(a) * rr); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); } g.globalAlpha = 1; if (ql < 3) for (let i = 0; i < 9; i++) { const a = this.t * 7 + i * .7, r = 2.8 - (this.t * 1.5 + i * .37) % 2.4, q = this.p(o.x + Math.cos(a) * r, 3 - r, o.y + Math.sin(a) * r), s = .22 * q[2]; g.fillStyle = i & 1 ? '#b79bff' : '#ecc987'; g.fillRect(q[0] - s / 2, q[1] - s / 2, s, s); } }
     const L = Combat.fs.filter(f => f.vif || (f.koT < 2.3 && G.phase !== 'champion')).sort((a, b) => b.y - a.y); for (const f of L) { if (ql < 4) this.ombre(g, f.x, f.y, .72); if (f.humain && f.vif) { const q = this.p(f.x, .04, f.y); g.strokeStyle = f.champion ? '#ffd23e' : f.abo ? '#b79bff' : '#ffffff'; g.lineWidth = 2.6 * U; g.beginPath(); g.ellipse(q[0], q[1], .92 * q[2], .52 * q[2], 0, 0, 7); g.stroke(); } if (f.dore > 0 || f.boost > 0) { const q = this.p(f.x, 1.3, f.y); g.globalAlpha = .28 + Math.sin(this.t * 9) * .08; g.fillStyle = f.dore > 0 ? '#ffd23e' : '#5ce1ff'; g.beginPath(); g.ellipse(q[0], q[1], 1.25 * q[2], 1.75 * q[2], 0, 0, 7); g.fill(); g.globalAlpha = 1; } this.gladiateur(g, f); }
@@ -1672,7 +1728,7 @@ const Scene = {
     for (const e of this.eclairs) { const q = this.p(e.x, 0, e.y); g.globalAlpha = 1 - e.t / .38; for (const [w, c] of [[11, '#fff3a0'], [4, '#ffffff']]) { g.strokeStyle = c; g.lineWidth = w * U; g.beginPath(); g.moveTo(q[0] + Math.sin(e.g) * 40 * U, 0); for (let i = 1; i < 7; i++) g.lineTo(q[0] + Math.sin(e.g + i * 7.3) * (7 - i) * 6 * U, q[1] * i / 7); g.lineTo(q[0], q[1]); g.stroke(); } g.globalAlpha = 1; }
     for (const p of this.parts) { const q = this.p(p.x, p.h, p.y), s = p.s * q[2]; g.fillStyle = p.c; g.fillRect(q[0] - s / 2, q[1] - s / 2, s, s); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(q[0] + s / 2, q[1] - s / 2, s * .3, s); }
     g.textAlign = 'center'; g.lineJoin = 'round'; for (const n of this.nombres) { const q = this.p(n.x, n.h + n.t * .9, n.y), cr = n.k === 'crit', fs = (cr ? 15 : n.k === 'soin' ? 17 : n.k === 'esq' || n.k === 'bloc' ? 10 : 13) * U * (n.t < .12 ? .6 + n.t * 5 : 1); g.globalAlpha = Math.min(1, (1.05 - n.t) * 3); g.font = '900 ' + fs + 'px system-ui,sans-serif'; g.strokeStyle = '#1c0f14'; g.lineWidth = 4 * U; g.strokeText(n.txt, q[0], q[1]); g.fillStyle = { crit: '#ffd23e', soin: '#5dff8f', bloc: '#bfe0ff', esq: '#ffffff', feu: '#ff9a3c' }[n.k] || '#ff6a5a'; g.fillText(n.txt, q[0], q[1]); } g.globalAlpha = 1; if (!G.lance || G.phase !== 'champion') this.legendes(g, Combat.vifs());
-    g.setTransform(k, 0, 0, k, 0, 0); for (const f of this.conf) { const s = f.s * U, c = Math.abs(Math.cos(f.r)) * s; g.fillStyle = f.c; g.fillRect(f.x - s / 2, f.y - c / 2, s, c + 1); g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(f.x + s / 2, f.y - c / 2, s * .35, c + 1); } g.setTransform(1, 0, 0, 1, 0, 0);
+    g.restore(); g.setTransform(k, 0, 0, k, 0, 0); for (const f of this.conf) { const s = f.s * U, c = Math.abs(Math.cos(f.r)) * s; g.fillStyle = f.c; g.fillRect(f.x - s / 2, f.y - c / 2, s, c + 1); g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(f.x + s / 2, f.y - c / 2, s * .35, c + 1); } g.setTransform(1, 0, 0, 1, 0, 0);
   },
   mesure(ms) { // qualité adaptative : on allège les effets, jamais la file ni les verdicts
     if (ms <= 0 || ms > 1000) return; this.fpsMoy += (1000 / ms - this.fpsMoy) * .05; if (R.qualite !== 'auto') return; const dt = ms / 1000;
